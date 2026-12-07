@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sally BaaS — Backend as a Service</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+  <!-- SIDEBAR ala Supabase -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">⚡</div>
+      <div><div class="logo-name">Sally BaaS</div><div class="logo-sub">Backend as a Service</div></div>
+      <span class="pro-badge">PRO</span>
+    </div>
+    <div class="project-switch" onclick="switchProject()">
+      <span class="proj-dot"></span>
+      <span id="projectNameLabel">my-awesome-app</span>
+      <span class="proj-arrow">▾</span>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">PROJECT</div>
+      <button class="nav-item active" data-page="overview" onclick="showPage('overview')"><span>🏠</span> Overview <span class="live-dot"></span></button>
+      <button class="nav-item" data-page="tables" onclick="showPage('tables')"><span>🗄️</span> Table Editor</button>
+      <button class="nav-item" data-page="auth" onclick="showPage('auth')"><span>👥</span> Authentication <span class="count-badge" id="authCount">0</span></button>
+      <button class="nav-item" data-page="storage" onclick="showPage('storage')"><span>📁</span> Storage</button>
+      <button class="nav-item" data-page="sql" onclick="showPage('sql')"><span>⌨️</span> SQL Editor</button>
+      <button class="nav-item" data-page="realtime" onclick="showPage('realtime')"><span>📡</span> Realtime <span class="live-dot"></span></button>
+      <div class="nav-label">DEVELOP</div>
+      <button class="nav-item" data-page="api" onclick="showPage('api')"><span>🔑</span> API Docs &amp; Keys</button>
+      <button class="nav-item" data-page="logs" onclick="showPage('logs')"><span>📋</span> Logs</button>
+      <button class="nav-item" data-page="settings" onclick="showPage('settings')"><span>⚙️</span> Settings</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="usage"><div class="usage-top"><span>Database</span><span id="usagePct">0%</span></div><div class="usage-bar"><div id="usageFill"></div></div><span class="usage-txt">512 MB gratis • upgrade untuk lebih</span></div>
+      <div class="user-chip"><span class="avatar">R</span><div><b>Rida</b><small>owner • f***53@gmail.com</small></div></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div><h1 id="pageTitle">Overview</h1><p id="pageSub">Pantau kesehatan project kamu secara real-time.</p></div>
+      <div class="top-actions">
+        <span class="status-pill"><span class="pulse"></span> All systems normal</span>
+        <span class="status-pill">● <b id="reqPerSec">0</b> req/detik</span>
+        <button class="btn btn-green" onclick="simulateTraffic()">+ Simulasi Trafik</button>
+      </div>
+    </header>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="page active" id="page-overview">
+      <div class="stats">
+        <div class="stat"><span class="stat-label">API Requests <i class="up">▲ 12%</i></span><b id="statReq">0</b><small>24 jam terakhir</small></div>
+        <div class="stat"><span class="stat-label">Database Size</span><b id="statDb">0 KB</b><small id="statRows">0 baris total</small></div>
+        <div class="stat"><span class="stat-label">Auth Users</span><b id="statUsers">0</b><small id="statNewUsers">+0 minggu ini</small></div>
+        <div class="stat"><span class="stat-label">Storage Used</span><b id="statStorage">0 KB</b><small id="statFiles">0 file</small></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h3>📈 Trafik Real-Time</h3><span class="tag-live">● LIVE</span><select id="trafficRange" onchange="resetChart()"><option value="60">60 detik</option><option value="30">30 detik</option></select></div>
+          <canvas id="trafficChart" height="180"></canvas>
+          <div class="legend"><span><i style="background:#3ecf8e"></i> GET</span><span><i style="background:#3b82f6"></i> POST</span><span><i style="background:#f59e0b"></i> Realtime</span><span><i style="background:#ef4444"></i> Error</span></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>⚡ Live Request Log</h3><button class="btn btn-sm" onclick="clearLogs()">Bersihkan</button></div>
+          <div id="liveLog" class="live-log"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>🗄️ Tabel Kamu</h3><button class="btn btn-sm btn-green" onclick="showPage('tables')">Buka Table Editor →</button></div>
+        <div id="overviewTables" class="table-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ TABLES ============ -->
+    <section class="page" id="page-tables">
+      <div class="card">
+        <div class="card-head"><h3>Table Editor</h3>
+          <div class="row-gap"><select id="tableSelect" onchange="renderTable()"></select>
+          <button class="btn btn-sm" onclick="addColumn()">+ Kolom</button>
+          <button class="btn btn-sm btn-green" onclick="openAddRow()">+ Tambah Baris</button></div>
+        </div>
+        <div class="table-wrap"><table id="dataTable"><thead></thead><tbody></tbody></table></div>
+        <p class="hint">Klik sel untuk mengedit • Semua perubahan tersimpan otomatis di browser (localStorage) dan memicu event Realtime.</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Tambah / Edit Baris</h3></div>
+        <form id="rowForm" class="form-grid" onsubmit="saveRow(event)"></form>
+      </div>
+    </section>
+
+    <!-- ============ AUTH ============ -->
+    <section class="page" id="page-auth">
+      <div class="card">
+        <div class="card-head"><h3>Authentication — Users</h3>
+          <div class="row-gap"><input id="authSearch" placeholder="🔍 Cari email…" oninput="renderAuth()"><button class="btn btn-sm btn-green" onclick="openAddUser()">+ Tambah User</button></div>
+        </div>
+        <div class="table-wrap"><table id="authTable"><thead><tr><th>User</th><th>Email</th><th>Provider</th><th>Terkonfirmasi</th><th>Dibuat</th><th></th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="card"><div class="card-head"><h3>Tambah User Baru</h3></div>
+        <form class="form-grid" onsubmit="addUser(event)">
+          <label>Email<input required type="email" id="newEmail" placeholder="user@contoh.com"></label>
+          <label>Nama<input required id="newName" placeholder="Nama lengkap"></label>
+          <label>Password<input required type="password" id="newPass" placeholder="Minimal 6 karakter"></label>
+          <button class="btn btn-green" type="submit">Buat User</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ STORAGE ============ -->
+    <section class="page" id="page-storage">
+      <div class="grid-2">
+        <div class="card"><div class="card-head"><h3>Buckets</h3><button class="btn btn-sm btn-green" onclick="addBucket()">+ Bucket Baru</button></div><div id="bucketList" class="bucket-list"></div></div>
+        <div class="card"><div class="card-head"><h3>Upload File</h3><span id="activeBucketLabel"></span></div>
+          <label class="dropzone" id="dropzone">📤 Klik / seret file ke sini<input type="file" id="fileInput" hidden onchange="uploadFile(event)"></label>
+          <div id="fileList" class="file-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SQL ============ -->
+    <section class="page" id="page-sql">
+      <div class="card">
+        <div class="card-head"><h3>SQL Editor</h3>
+          <div class="row-gap"><button class="btn btn-sm" onclick="setSqlSample('select')">SELECT contoh</button><button class="btn btn-sm" onclick="setSqlSample('insert')">INSERT contoh</button><button class="btn btn-sm btn-green" onclick="runSql()">▶ Run (Ctrl+Enter)</button></div>
+        </div>
+        <!-- Kotak kode custom: textarea transparan di atas <pre> berwarna -->
+        <div class="code-editor" id="sqlEditorBox">
+          <pre class="code-highlight" aria-hidden="true"><code id="sqlHighlight"></code></pre>
+          <textarea id="sqlInput" spellcheck="false" oninput="highlightSql()" onkeydown="sqlKey(event)" onscroll="syncScroll()">select * from profiles;</textarea>
+          <div class="code-status"><span>PostgreSQL 15</span><span id="sqlMeta">1 baris • 0 ms</span></div>
+        </div>
+        <div id="sqlResult"></div>
+        <div class="card-head" style="margin-top:14px"><h3>Riwayat Query</h3></div>
+        <div id="sqlHistory" class="history"></div>
+      </div>
+    </section>
+
+    <!-- ============ REALTIME ============ -->
+    <section class="page" id="page-realtime">
+      <div class="grid-2">
+        <div class="card"><div class="card-head"><h3>Channels</h3><button class="btn btn-sm btn-green" onclick="subscribeChannel()">+ Subscribe Channel</button></div><div id="channelList"></div></div>
+        <div class="card"><div class="card-head"><h3>Presence — Siapa Online</h3><span class="tag-live">● <span id="onlineCount">0</span> online</span></div><div id="presenceList"></div></div>
+      </div>
+      <div class="card"><div class="card-head"><h3>Broadcast Events</h3><button class="btn btn-sm" onclick="broadcastEvent()">📣 Kirim Broadcast Test</button></div><div id="broadcastLog" class="live-log"></div></div>
+    </section>
+
+    <!-- ============ API ============ -->
+    <section class="page" id="page-api">
+      <div class="card"><div class="card-head"><h3>Project API</h3></div>
+        <div class="kv"><span>Project URL</span><code id="apiUrl">https://xyzcompany.supabase.co</code><button class="btn btn-sm" onclick="copyText('apiUrl')">Salin</button></div>
+        <div class="kv"><span>anon public key</span><code id="anonKey"></code><button class="btn btn-sm" onclick="copyText('anonKey')">Salin</button></div>
+        <div class="kv"><span>service_role key</span><code id="serviceKey">••••••••••••••••</code><button class="btn btn-sm" onclick="revealKey()">Lihat</button></div>
+        <button class="btn" onclick="regenerateKeys()">🔄 Regenerate Keys</button>
+      </div>
+      <div class="card"><div class="card-head"><h3>Contoh Kode — JavaScript</h3></div>
+        <div class="code-block"><div class="code-bar"><span>javascript</span><button onclick="copyCode(this)">Salin</button></div>
+<pre class="code-highlight"><code id="jsSnippet"></code></pre></div>
+      </div>
+    </section>
+
+    <!-- ============ LOGS ============ -->
+    <section class="page" id="page-logs">
+      <div class="card"><div class="card-head"><h3>Logs</h3><select id="logFilter" onchange="renderLogs()"><option value="all">Semua</option><option value="GET">GET</option><option value="POST">POST</option><option value="ERROR">ERROR</option><option value="AUTH">AUTH</option></select></div><div id="allLogs" class="live-log tall"></div></div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="page" id="page-settings">
+      <div class="card"><div class="card-head"><h3>Pengaturan Project</h3></div>
+        <form class="form-grid" onsubmit="saveSettings(event)">
+          <label>Nama Project<input id="setName" value="my-awesome-app"></label>
+          <label>Region<select id="setRegion"><option>Singapore (ap-southeast-1)</option><option>US East</option><option>Europe West</option></select></label>
+          <button class="btn btn-green" type="submit">Simpan</button>
+        </form>
+        <hr>
+        <h3 style="color:#ef4444">Zona Berbahaya</h3>
+        <button class="btn btn-danger" onclick="resetDemo()">Reset Semua Data Demo</button>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
