@@ -1,7 +1,7 @@
-# ⚡ Sally BaaS — Backend as a Service (ala Firebase / Supabase)
+# ⚡ Sally BaaS — Backend as a Service
 
 Dashboard backend lengkap yang **berfungsi semua, bukan pajangan**.
-UI gelap modern ala Supabase, hijau `#3ECF8E`, dengan trafik real-time.
+UI gelap modern, hijau `#3ECF8E`, dengan trafik real-time.
 
 > Dibuat oleh Sally untuk Rida — 7 Desember 2026
 
@@ -42,7 +42,7 @@ Tidak butuh build, tidak butuh API key, tidak butuh install.
 .
 ├── index.html        # Layout dashboard (sidebar, semua halaman)
 ├── css/
-│   └── style.css     # UI Supabase-style + styling kotak kode
+│   └── style.css     # UI + styling kotak kode
 ├── js/
 │   └── app.js        # Engine backend simulasi + semua logika fitur
 └── README.md
@@ -59,8 +59,8 @@ Tidak butuh build, tidak butuh API key, tidak butuh install.
 - `runSql()` — parser `SELECT … WHERE … LIMIT` dan `INSERT` sederhana
 - `log()` — semua aksi tercatat ke Logs & Live Log
 
-Mau dihubungkan ke Supabase / Firebase asli? Ganti `save()` dan `runSql()` dengan
-`createClient()` Supabase atau Firebase SDK — struktur tabel & nama fungsinya
+Mau dihubungkan ke backend asli? Ganti `save()` dan `runSql()` dengan
+client API backend kamu — struktur tabel & nama fungsinya
 sudah disiapkan agar mudah dipindah.
 
 ## 📄 Lisensi
