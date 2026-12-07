@@ -10,7 +10,7 @@
 </head>
 <body>
 <div id="app">
-  <!-- SIDEBAR ala Supabase -->
+  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="logo">
       <div class="logo-mark">⚡</div>
@@ -133,7 +133,7 @@
         <div class="code-editor" id="sqlEditorBox">
           <pre class="code-highlight" aria-hidden="true"><code id="sqlHighlight"></code></pre>
           <textarea id="sqlInput" spellcheck="false" oninput="highlightSql()" onkeydown="sqlKey(event)" onscroll="syncScroll()">select * from profiles;</textarea>
-          <div class="code-status"><span>PostgreSQL 15</span><span id="sqlMeta">1 baris • 0 ms</span></div>
+          <div class="code-status"><span>SQL</span><span id="sqlMeta">1 baris • 0 ms</span></div>
         </div>
         <div id="sqlResult"></div>
         <div class="card-head" style="margin-top:14px"><h3>Riwayat Query</h3></div>
@@ -153,7 +153,7 @@
     <!-- ============ API ============ -->
     <section class="page" id="page-api">
       <div class="card"><div class="card-head"><h3>Project API</h3></div>
-        <div class="kv"><span>Project URL</span><code id="apiUrl">https://xyzcompany.supabase.co</code><button class="btn btn-sm" onclick="copyText('apiUrl')">Salin</button></div>
+        <div class="kv"><span>Project URL</span><code id="apiUrl">https://my-awesome-app.sallybaas.app</code><button class="btn btn-sm" onclick="copyText('apiUrl')">Salin</button></div>
         <div class="kv"><span>anon public key</span><code id="anonKey"></code><button class="btn btn-sm" onclick="copyText('anonKey')">Salin</button></div>
         <div class="kv"><span>service_role key</span><code id="serviceKey">••••••••••••••••</code><button class="btn btn-sm" onclick="revealKey()">Lihat</button></div>
         <button class="btn" onclick="regenerateKeys()">🔄 Regenerate Keys</button>
