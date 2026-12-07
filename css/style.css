@@ -1,4 +1,4 @@
-/* Sally BaaS — UI ala Supabase: gelap, hijau #3ECF8E, modern, bukan jadul */
+/* Sally BaaS — UI gelap, hijau #3ECF8E, modern */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0e0e0e;--panel:#171717;--panel2:#1f1f1f;--border:#2e2e2e;--text:#ededed;--muted:#9ca3af;--green:#3ecf8e;--green-d:#2aa874;--blue:#3b82f6;--amber:#f59e0b;--red:#ef4444;--purple:#c084fc}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
